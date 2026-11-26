@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>나의 포트폴리오</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --text: #182235;
+      --muted: #68758a;
+      --primary: #4263eb;
+      --primary-soft: #e9edff;
+      --line: #e6eaf2;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans KR", "Apple SD Gothic Neo", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1080px, 90%); margin: 0 auto; }
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(255,255,255,.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    nav {
+      min-height: 68px; display: flex; align-items: center;
+      justify-content: space-between; gap: 20px;
+    }
+    .logo { font-weight: 800; color: var(--primary); letter-spacing: -.5px; }
+    .nav-links { display: flex; gap: 22px; color: var(--muted); font-size: 14px; }
+    .nav-links a:hover { color: var(--primary); }
+    .hero { padding: 92px 0 76px; }
+    .hero-box {
+      background: linear-gradient(135deg, #edf1ff, #ffffff 65%);
+      border: 1px solid var(--line); border-radius: 28px;
+      padding: clamp(28px, 6vw, 68px);
+      display: grid; grid-template-columns: 1.5fr .8fr;
+      align-items: center; gap: 36px;
+    }
+    .eyebrow {
+      display: inline-block; padding: 6px 12px; border-radius: 999px;
+      color: var(--primary); background: var(--primary-soft);
+      font-size: 13px; font-weight: 700;
+    }
+    h1 { font-size: clamp(36px, 6vw, 58px); line-height: 1.2; margin: 18px 0; letter-spacing: -2px; }
+    .hero p { color: var(--muted); max-width: 580px; margin-bottom: 26px; }
+    .button {
+      display: inline-block; padding: 12px 20px; border-radius: 12px;
+      background: var(--primary); color: white; font-weight: 700;
+    }
+    .profile-card {
+      min-height: 230px; border-radius: 24px; background: var(--primary);
+      color: white; display: flex; flex-direction: column;
+      justify-content: center; align-items: center; text-align: center; padding: 24px;
+    }
+    .avatar {
+      width: 92px; height: 92px; border-radius: 50%;
+      background: rgba(255,255,255,.2); display: grid; place-items: center;
+      font-size: 38px; margin-bottom: 14px;
+    }
+    section { padding: 48px 0; }
+    .section-title { font-size: 28px; margin: 0 0 8px; letter-spacing: -.8px; }
+    .section-desc { color: var(--muted); margin: 0 0 26px; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: 18px; padding: 24px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 18px; }
+    .card p { color: var(--muted); margin: 0; font-size: 14px; }
+    .tag {
+      display: inline-block; margin: 12px 6px 0 0; padding: 5px 10px;
+      border-radius: 999px; background: var(--primary-soft);
+      color: var(--primary); font-size: 12px; font-weight: 700;
+    }
+    .project { display: flex; flex-direction: column; min-height: 210px; }
+    .project .tag-row { margin-top: auto; }
+    .contact-box {
+      background: #182235; color: white; border-radius: 22px;
+      padding: 34px; display: flex; justify-content: space-between;
+      align-items: center; gap: 20px;
+    }
+    .contact-box p { color: #c4ccda; margin: 6px 0 0; }
+    .contact-box .button { background: white; color: #182235; white-space: nowrap; }
+    footer { padding: 30px 0; color: var(--muted); font-size: 13px; text-align: center; }
+    @media (max-width: 760px) {
+      .hero-box { grid-template-columns: 1fr; }
+      .profile-card { min-height: 180px; }
+      .grid { grid-template-columns: 1fr; }
+      .nav-links { gap: 10px; font-size: 12px; }
+      .contact-box { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="container">
+      <a class="logo" href="#home">MY PORTFOLIO</a>
+      <div class="nav-links">
+        <a href="#about">소개</a>
+        <a href="#skills">역량</a>
+        <a href="#projects">프로젝트</a>
+        <a href="#contact">연락처</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="home">
+    <div class="container hero">
+      <div class="hero-box">
+        <div>
+          <span class="eyebrow">WELCOME TO MY PORTFOLIO</span>
+          <h1>안녕하세요,<br>저는 MA JIAHUI입니다.</h1>
+          <p>
+            새로운 것을 배우고 경험하며 성장하는 대학생입니다.
+            이 포트폴리오를 통해 저의 관심 분야와 학습 과정,
+            그리고 프로젝트 경험을 소개합니다.
+          </p>
+          <a class="button" href="#projects">프로젝트 보기</a>
+        </div>
+        <div class="profile-card">
+          <div class="avatar">👋</div>
+          <strong>MA JIAHUI</strong>
+          <span>가톨릭대학교 · 경영학 전공</span>
+        </div>
+      </div>
+    </div>
+
+    <section id="about">
+      <div class="container">
+        <h2 class="section-title">About Me</h2>
+        <p class="section-desc">저를 간단히 소개합니다.</p>
+        <div class="card">
+          <h3>배우고 도전하며 성장합니다.</h3>
+          <p>
+            저는 대한민국 가톨릭대학교에서 경영학을 전공하고 있습니다.
+            음악과 여행을 좋아하며, 새로운 경험을 통해 다양한 관점과 아이디어를 얻는 것을 즐깁니다.
+            수업과 여러 활동을 통해 경영 지식과 실무 능력을 키우고,
+            책임감 있게 배우며 성장하는 사람이 되고 싶습니다.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <h2 class="section-title">My Skills & Interests</h2>
+        <p class="section-desc">현재 배우고 있거나 활용할 수 있는 역량입니다.</p>
+        <div class="grid">
+          <div class="card">
+            <h3>디지털 활용 능력</h3>
+            <p>문서 작성, 프레젠테이션 제작 및 온라인 협업 도구 활용</p>
+            <span class="tag">MS Office</span><span class="tag">협업 도구</span>
+          </div>
+          <div class="card">
+            <h3>데이터 이해</h3>
+            <p>자료를 수집하고 정리하여 의미 있는 정보를 파악하는 능력</p>
+            <span class="tag">데이터 분석</span><span class="tag">정보 탐색</span>
+          </div>
+          <div class="card">
+            <h3>커뮤니케이션</h3>
+            <p>팀원과 의견을 나누고 함께 목표를 달성하는 협업 능력</p>
+            <span class="tag">소통</span><span class="tag">팀워크</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <h2 class="section-title">My Projects</h2>
+        <p class="section-desc">수업이나 개인 활동에서 진행한 경험을 정리합니다.</p>
+        <div class="grid">
+          <article class="card project">
+            <div>
+              <h3>프로젝트 01 · [프로젝트명]</h3>
+              <p>프로젝트의 목적, 진행 과정, 담당한 역할과 결과를 간단히 작성하세요.</p>
+            </div>
+            <div class="tag-row"><span class="tag">팀 프로젝트</span><span class="tag">기획</span></div>
+          </article>
+          <article class="card project">
+            <div>
+              <h3>프로젝트 02 · [프로젝트명]</h3>
+              <p>문제를 어떻게 해결했는지, 무엇을 배우고 개선했는지 작성하세요.</p>
+            </div>
+            <div class="tag-row"><span class="tag">수업 과제</span><span class="tag">분석</span></div>
+          </article>
+          <article class="card project">
+            <div>
+              <h3>프로젝트 03 · [프로젝트명]</h3>
+              <p>아직 경험이 없다면 앞으로 도전하고 싶은 활동이나 학습 목표를 적어도 좋습니다.</p>
+            </div>
+            <div class="tag-row"><span class="tag">개인 학습</span><span class="tag">성장</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="contact-box">
+          <div>
+            <h2 class="section-title">함께 성장하고 싶습니다.</h2>
+            <p>궁금한 점이나 협업 제안이 있다면 연락해 주세요.</p>
+            <p>전공: 경영학 · 관심사: 음악, 여행</p>
+            <p>이메일: 추후 추가 예정</p>
+          </div>
+          <a class="button" href="#home">맨 위로 이동</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 MA JIAHUI. All rights reserved.
+  </footer>
+</body>
+</html>
